@@ -1,10 +1,10 @@
 # 第 1 讲：导论——What Are Agentic Systems?
 
-> <strong>导读与承上启下</strong>
+> <strong>导读</strong>
 
-> 作为全书开篇，本讲为我们搭建整门 <strong>AI 智能体工程（Engineering AI Agents）</strong> 的全局坐标系。在过去的自然语言处理课程中，我们习惯站在<strong>建模视角（Modeling Perspective）</strong>思考问题：大语言模型如何预训练、如何对齐、如何通过提示词提升单次问答质量；而在真实的软件生产环境中，<mark style="background-color:rgba(255,246,122,0.8);color:#222">单靠一个孤立的模型权重文件无法交付可靠的产品</mark>，我们还必须引入<strong>系统工程视角（Systems Perspective）</strong>——设计工具接口、管理外部环境、控制长程状态、隔离安全风险并构建严密的评测闭环。
+> 作为全书开篇，本讲为我们搭建整门 <strong>AI 智能体工程（Engineering AI Agents）</strong> 的全局坐标系。在过去的自然语言处理课程中，我们习惯站在<strong>建模视角（Modeling Perspective）</strong>思考问题：大语言模型如何预训练、如何对齐、如何通过提示词提升单次问答质量；而在真实的软件生产环境中，<mark style="background-color:rgb(251,191,188);color:#222">单靠一个孤立的模型权重文件无法交付可靠的产品</mark>，我们还必须引入<strong>系统工程视角（Systems Perspective）</strong>——设计工具接口、管理外部环境、控制长程状态、隔离安全风险并构建严密的评测闭环。
 
-> 本讲沿着四条脉络展开：首先回溯智能体跨越六十年的思想演进，看清<mark style="background-color:rgba(255,246,122,0.8);color:#222">大语言模型究竟解锁了哪些过去强化学习难以企及的通用能力</mark>；接着拆解现代智能体的五大核心组件（LLM 核心、规划与推理、记忆、工具、环境）；随后将视野拉高到工业界广泛落地的复合 AI 系统（Compound AI Systems），厘清工作流（Workflow）与智能体（Agent）的工程边界，并给出贯穿全书的<strong>“系统—数据—评测”三层架构</strong>；最后直面可靠性、长程上下文、隐私与多智能体串谋等前沿挑战。学完本讲后，你将拥有一张清晰的工程地图，为第 2 讲深入大语言模型底层机制（解码、长上下文注意力与受限解码）做好准备。
+> 本讲沿着四条脉络展开：首先回溯智能体跨越六十年的思想演进，看清<mark style="background-color:rgb(251,191,188);color:#222">大语言模型究竟解锁了哪些过去强化学习难以企及的通用能力</mark>；接着拆解现代智能体的五大核心组件（LLM 核心、规划与推理、记忆、工具、环境）；随后将视野拉高到工业界广泛落地的复合 AI 系统（Compound AI Systems），厘清工作流（Workflow）与智能体（Agent）的工程边界，并给出贯穿全课程的的“系统—数据—评测”三层架构；最后直面可靠性、长程上下文、隐私与多智能体串谋等前沿挑战。学完本讲后，你将拥有一张清晰的 Roadmap，并为第 2 讲深入大语言模型底层机制（解码、长上下文注意力与受限解码）做好准备。
 
 ---
 
@@ -12,15 +12,15 @@
 
 在构建大语言模型应用时，团队里往往坐着两类背景截然不同的工程师：
 
-- <strong>模型背景的研究者</strong><strong> </strong>熟悉预训练（Pretraining）、后训练（Post-Training）、提示工程（Prompting）、对齐（Alignment）与基准评测，擅长让模型在给定输入下生成更准确、更合规的文本；
-- <strong>系统背景的工程师</strong><strong> </strong>则关注如何构建<mark style="background-color:rgba(255,246,122,0.8);color:#222">高可靠的软件基础设施</mark>：API 契约、沙箱环境、容错重试、权限边界与延迟成本控制。
+- <strong>模型背景的研究者</strong>熟悉预训练（Pretraining）、后训练（Post-Training）、提示工程（Prompting）、对齐（Alignment）与基准评测，擅长让模型在给定输入下生成更准确、更合规的文本；
+- <strong>系统背景的工程师</strong>则关注如何构建<mark style="background-color:rgb(251,191,188);color:#222">高可靠的软件基础设施</mark>：API 契约、沙箱环境、容错重试、权限边界与延迟成本控制。
 
-<mark style="background-color:rgba(255,246,122,0.8);color:#222">智能体工程（Agent Engineering）恰恰处在这两个世界的交汇点上。</mark> 当我们要求 AI 不再只是“回答一个问题”，而是“花两小时排查代码仓库里的线上故障并提交修复补丁”时，单靠更强的基座模型不够，单靠传统的确定性微服务编排也不够——模型能力决定了系统的上限，而围绕模型搭建的<strong>智能体运行框架（Agent Harness）</strong>与系统工程决定了它的可用程度和下限。
+<mark style="background-color:rgb(251,191,188);color:#222">智能体工程（Agent Engineering）恰恰处在这两个世界的交汇点上。</mark> 当我们要求 AI 不再只是“回答一个问题”，而是“花两小时排查代码仓库里的线上故障并提交修复补丁”时，单靠更强的基座模型不够，单靠传统的确定性微服务编排也不够——模型能力决定了系统的上限，而围绕模型搭建的<strong>智能体运行框架（Agent Harness）</strong>与系统工程决定了它的可用程度和下限。
 
-在正式进入技术架构之前，主讲人 Diyi Yang 教授专门分享了两组发人深省的实证研究，揭示了智能体时代的“技能退化隐忧（Skills Erode）”：
+在正式进入技术架构之前，主讲人 Diyi Yang 教授专门分享了两组实证研究，揭示了智能体时代的“技能退化”：
 
-1. <strong>作业高分与考试滑坡的反差</strong>：一项针对 26,811 名中学生的对照研究（Strömberg et al., 2026）显示，使用生成式 AI 辅助的学生在平时作业上得分大幅右移、表现亮眼；然而一旦进入无 AI 辅助的闭卷考试，这批学生的成绩分布却显著低于从未使用 AI 的对照组。
-2. <strong>工程师调试能力的隐性流失</strong>。Anthropic 研究人员邀请 52 名工程师学习一个新的 Python 库，随机分组比较使用 AI 辅助和独立编程的效果（Shen &amp; Tamkin，2026）。AI 辅助组平均早约两分钟完成任务，但用时差异未达到统计显著。两组真正拉开差距的是随后的测验。AI 辅助组平均得分为 50%，独立编程组为 67%，相差<strong>17 个百分点</strong>。其中差距最大的是<strong>代码调试（Debugging）</strong>。
+1. <strong>作业高分与考试成绩的反差</strong>：一项针对 26,811 名中学生的对照研究（Strömberg et al., 2026）显示，使用生成式 AI 辅助的学生在平时作业上得分大幅右移、表现亮眼；然而一旦进入无 AI 辅助的闭卷考试，这批学生的成绩分布却显著低于从未使用 AI 的对照组。
+2. <strong>工程师调试能力的流失：</strong>Anthropic 研究人员邀请 52 名工程师学习一个新的 Python 库，随机分组比较使用 AI 辅助和独立编程的效果（Shen &amp; Tamkin，2026）。AI 辅助组平均早约两分钟完成任务，但用时差异未达到统计显著。两组真正拉开差距的是随后的测验。AI 辅助组平均得分为 50%，独立编程组为 67%，相差<strong>17 个百分点</strong>。其中差距最大的是<strong>代码调试（Debugging）</strong>。
 
 ![以未使用 AI 时的平均分为 100。使用 AI 的学生作业成绩分布向右移，考试成绩分布却向左移。](../assets/lec01/study14.png)
 
@@ -53,21 +53,21 @@
 
 <em><span style="color:rgb(216,57,49)">这里需要一些强化学习的概念，如果你不懂就请问 AI 或暂时跳过</span></em>
 
-进入强化学习（Reinforcement Learning, RL）时代后，Sutton 与 Barto（1998）将上述感知—行动思想提炼为经典的<strong>智能体—环境交互循环（Agent-Environment Loop）</strong>：智能体在状态 $s_t$ 下对环境采取动作 $a_t$，环境返回新的状态 $s_{t+1}$ 与标量奖励信号 $r_{t+1}$，智能体据此不断优化策略以最大化累积回报。
+进入强化学习（Reinforcement Learning, RL）时代后，Sutton 与 Barto（1998）将上述感知—行动思想提炼为经典的 <strong>智能体—环境交互循环（Agent-Environment Loop）</strong>：智能体在状态 $s_t$ 下对环境采取动作 $a_t$，环境返回新的状态 $s_{t+1}$ 与标量奖励信号 $r_{t+1}$，智能体据此不断优化策略以最大化累积回报。
 
-这一范式催生了一系列里程碑式的突破：从 DeepMind 用 DQN (Mnih et al., 2015）玩转 Atari 游戏，到 AlphaGo 在围棋上击败人类世界冠军，再到 OpenAI Five 在复杂的团队竞技游戏 Dota 2 中达到超人水平。然而，<mark style="background-color:rgba(255,246,122,0.8);color:#222">强化学习时代的智能体始终存在一道根本局限：</mark><strong><mark style="background-color:rgba(255,246,122,0.8);color:#222">它们是高度任务专精（Task-Specific）的</mark></strong><mark style="background-color:rgba(255,246,122,0.8);color:#222">——每一个智能体都必须在特定环境里经过海量试错训练，下围棋的模型没法帮你订机票，打 Dota 2 的模型也无法迁移去修一段 Python 代码。</mark>
+这一范式催生了一系列里程碑式的突破：从 DeepMind 用 DQN (Mnih et al., 2015）玩转 Atari 游戏，到 AlphaGo 在围棋上击败人类世界冠军，再到 OpenAI Five 在复杂的团队竞技游戏 Dota 2 中达到超人水平。然而，<mark style="background-color:rgb(251,191,188);color:#222">强化学习时代的智能体始终存在一道根本局限：</mark><strong><mark style="background-color:rgb(251,191,188);color:#222">它们是高度任务专精（Task-Specific）的</mark></strong><mark style="background-color:rgb(251,191,188);color:#222">——每一个智能体都必须在特定环境里经过海量试错训练，下围棋的模型没法帮你订机票，打 Dota 2 的模型也无法迁移去修一段 Python 代码。</mark>
 
 ### 2.3 大语言模型时代：三次能力解锁与 2023 年爆发
 
 真正打破“一任务一训练”僵局的，是大语言模型（LLMs）的崛起。它分三步凑齐了通用智能体所需的底层拼图：
 
-1. <strong>指令遵循（Instruction Following）</strong>。同一个模型，怎样让它一会儿做翻译，一会儿又从文本中提取人名？只要用自然语言说明任务和输出要求，模型就能按指令调整回答。比如，要求它“把下面的英文译成中文，只输出译文”，既指定了要做什么，也限定了回答的形式。如果还希望它沿用某套专业术语，可以像课堂上演示 GPT-3 翻译时那样，先给出几组原文和译文，再放入待译的句子。模型能从这些示例中归纳出对应关系，并用到新句子上，整个过程无需更新模型权重。这种利用当前输入中的示例来适应任务的能力，称为上下文学习（In-Context Learning，ICL）。
-2. 逐步推理与早期外部工具接入：随后研究者发现，提示词不仅能定义任务，还能激发模型按步骤拆解复杂问题（即 思维链提示 Chain-of-Thought, <strong>CoT</strong>）。与此同时，模型开始突破静态参数记忆的边界：OpenAI 在 2021 年底推出 WebGPT，让语言模型学会操作网页浏览器实时查证事实；2022 年提出的 MRKL（Modular Reasoning, Knowledge and Language） 架构则将语言模型作为中心路由器，根据用户意图把请求分发给外部专家模块（查天气走天气 API、算账走计算器、查数据走数据库）。至此，<strong>“会</strong><strong>用语言</strong><strong>逐步推理”</strong>与<strong>“会调用外部工具”</strong>这两块关键前置拼图正式就位。
+1. 指令遵循与上下文学习：同一个模型，怎样让它一会儿做翻译，一会儿又从文本中提取人名？只要用自然语言说明任务和输出要求，模型就能按指令调整回答。比如，要求它“把下面的英文译成中文，只输出译文”，既指定了要做什么，也限定了回答的形式。如果还希望它沿用某套专业术语，可以像课堂上演示 GPT-3 翻译时那样，先给出几组原文和译文，再放入待译的句子。模型能从这些示例中归纳出对应关系，并用到新句子上，整个过程无需更新模型权重。这种利用当前输入中的示例来适应任务的能力，称为上下文学习（In-Context Learning，ICL）。
+2. 逐步推理与早期外部工具接入：随后研究者发现，提示词不仅能定义任务，还能激发模型按步骤拆解复杂问题（即 思维链提示 Chain-of-Thought, <strong>CoT</strong>）。与此同时，模型开始突破静态参数记忆的边界：OpenAI 在 2021 年底推出 WebGPT，让语言模型学会操作网页浏览器实时查证事实；2022 年提出的 MRKL（Modular Reasoning, Knowledge and Language） 架构则将语言模型作为中心路由器，根据用户意图把请求分发给外部专家模块（查天气走天气 API、算账走计算器、查数据走数据库）。至此，<mark style="background-color:rgb(251,191,188);color:#222">“会用语言逐步推理”与“会调用外部工具”</mark>这两块关键前置拼图正式就位。
 3. <strong>从单次传递走向自主闭环（2022.10 – 2023.03 爆发时间线）</strong>：
 
 ![图 1-1：2022–2023 年大模型智能体早期涌现时间线与代表架构（来源：CS329Z Lecture 1, Slide 25）](../assets/lec01/slide25-emergence-timeline.png)
 
-2022 年 10 月，Yao 等人提出 <strong>ReAct（Reason + Act）</strong>，<mark style="background-color:rgba(255,246,122,0.8);color:#222">将传统的“思考一次直接作答”改写为“思考下一步 → 执行动作 → 观察环境反馈 → 基于反馈继续思考”的闭环循环。</mark>2023 年 3 月中旬 GPT-4 发布后，基座模型在长指令遵循与多步规划上的质变点燃了开源社区的想象力：短短两周内，BabyAGI（给模型设定目标后自己编写、执行并动态追加任务清单）与 AutoGPT（将 GPT-4 接入网页搜索与本地文件系统，无需人工逐轮输入提示词即可连续自主运行）相继引爆关注。
+2022 年 10 月，Yao 等人提出 <strong>ReAct（Reason + Act）</strong>，<mark style="background-color:rgb(251,191,188);color:#222">将传统的“思考一次直接作答”改写为“思考下一步 → 执行动作 → 观察环境反馈 → 基于反馈继续思考”的闭环循环。</mark>2023 年 3 月中旬 GPT-4 发布后，基座模型在长指令遵循与多步规划上的质变点燃了开源社区的想象力：短短两周内，BabyAGI（给模型设定目标后自己编写、执行并动态追加任务清单）与 AutoGPT（将 GPT-4 接入网页搜索与本地文件系统，无需人工逐轮输入提示词即可连续自主运行）相继引爆关注。
 
 > ReAct 可以说是当今 LLM-Based Agent 最重要的范式，它的核心点就是：“语言是可以推理的”，如果想深入了解推荐参考论文作者姚顺雨的博客和访谈<https://ysymyth.github.io/The-Second-Half/>
 
@@ -77,10 +77,10 @@
 
 ### 2.4 基座能力与智能体能力的双轮跃升（2023–2026）
 
-从 2023 年至今，智能体系统的进化由<strong>底层基座模型</strong>与<strong>上层智能体架构</strong>双轮共同驱动：
+从 2023 年至今，智能体系统的进化由<mark style="background-color:rgb(251,191,188);color:#222">底层基座模型 与 上层智能体架构</mark>双轮共同驱动：
 
 - 基座模型的代际跃迁：根据 Epoch AI 的追踪统计，从 GPT-3 到 GPT-4，模型在 MMLU（+43%）、HumanEval（+67%）、TruthfulQA（+40%）与 MATH（+37%）上实现了全线飞跃；而从 GPT-4 演进到 GPT-5 阶段，早期基准因接近满分饱和已失去区分度，评测重心全面转向博士级科学问答 GPQA Diamond（+55%）、竞赛数学 MATH Level 5（+75%）与 AIME（+84%）等高难度推理任务。基座模型每跨越一代，智能体在单步上的幻觉就更少，能够支撑的任务链条也随之成倍拉长。
-- 智能体端到端基准与成本效率权衡：在真实软件工程基准 SWE-bench Verified 上，2025 年 1 月主流系统解决真实 GitHub Issue 的准确率仅在 30% 左右，而短短一年半内顶尖配置（如 Claude Opus 4.7 max 等）已突破 80%。同样在桌面操作基准 OSWorld 2.0 与命令行基准 Terminal-Bench 4.0 上，准确率大幅跃升的同时，工程界开始将 <strong>API 调用成本（API Cost）与准确率画在同一张坐标系中</strong>（例如对比 GPT-6 Astra、GPT-5.6 Sol、Claude Fable 5.1 与 Claude Opus 5 的<strong>能力 - 花费的帕累托前沿</strong>），不再不计代价地堆砌算力。
+- 智能体端到端基准与成本效率权衡：在真实软件工程基准 SWE-bench Verified 上，2025 年 1 月主流系统解决真实 GitHub Issue 的准确率仅在 30% 左右，而短短一年半内顶尖配置（如 Claude Opus 4.7 max 等）已突破 80%。同样在桌面操作基准 OSWorld 2.0 与命令行基准 Terminal-Bench 4.0 上，准确率大幅跃升的同时，工程界开始将 <strong>API 调用成本与准确率画在同一张坐标系中</strong>（例如对比 GPT-6 Astra、GPT-5.6 Sol、Claude Fable 5.1 与 Claude Opus 5 的<strong> Accuracy - Cost 的帕累托前沿</strong>），不再不计代价地堆砌算力。
 
 ![图 1-2：智能体在 SWE-bench Verified、OSWorld 2.0 与 Terminal-Bench 4.0 上的能力演进及 API 成本—准确率曲线（来源：CS329Z Lecture 1, Slide 27）](../assets/lec01/slide27-agentic-capability.png)
 
@@ -151,7 +151,7 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 1. 泛化性（Generalization）：这套“缺某种调料 → 寻找风味相近的替代品 → 前往存放位置”的中间推理逻辑，可以自然迁移到缺糖、缺醋等未见过的相似情境；
 2. 可审计与对齐（Alignment &amp; Auditability）：人类开发者能够清晰看懂智能体做出某个动作的意图依据，一旦跑偏可以精准定位是哪一步假设出了错。
 
-#### 纯推理（CoT）的幻觉陷阱 vs. 闭环行动（ReAct）
+#### 纯推理的幻觉陷阱 vs. 闭环行动（ReAct）
 
 不过，仅有内部推理远远不够——<strong>脱离外部环境反馈的“闭门造车式推理”往往比不推理更危险，因为它会编造出极具迷惑性的错误逻辑链。</strong>
 
@@ -163,8 +163,8 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 
 - <strong>标准直接问答（Standard）</strong>：直接猜 <code>iPod</code>（错误）。
 - <strong>纯思维链推理（Reason Only / CoT）</strong>：
-        - <em>Thought</em>：让我们一步步思考。Apple Remote 最初是设计用来与 <strong>Apple TV</strong> 交互的。Apple TV 可以由 iPhone、iPad 和 iPod Touch 控制。因此答案是 iPhone、iPad 和 iPod Touch。（<strong>错误！</strong>）
-        - 注意这段输出有多危险：它的每一步推演读起来都通顺严密，但第一句前提就是事实幻觉——2005 年初代 Apple Remote 发布时，它控制的对象根本不是 Apple TV！
+    - <em>Thought</em>：让我们一步步思考。Apple Remote 最初是设计用来与 <strong>Apple TV</strong> 交互的。Apple TV 可以由 iPhone、iPad 和 iPod Touch 控制。因此答案是 iPhone、iPad 和 iPod Touch。（<strong>错误！</strong>）
+    - 注意这段输出有多危险：它的每一步推演读起来都通顺严密，但第一句前提就是事实幻觉——2005 年初代 Apple Remote 发布时，它控制的对象根本不是 Apple TV！
 - <strong>ReAct（Reason + Act 闭环）</strong>：
     1. <code>Thought 1</code>：我需要先搜索 Apple Remote，查明它最初是为控制哪个程序设计的。 → <code>Act 1: Search[Apple Remote]</code>
     2. <code>Obs 1</code>：维基百科返回词条：<em>Apple Remote 于 2005 年 10 月发布……最初设计用于控制 Front Row 媒体中心程序……</em>
@@ -180,7 +180,7 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 | --- | --- | --- | --- | --- |
 | <strong>成功样本构成</strong> | 真实推理命中（True Positive） | 推理过程与外部事实均准确无误 | <strong>94%</strong> | 86% |
 | <strong>成功样本构成</strong> | 歪打正着（False Positive） | 推理过程或事实存在幻觉，但碰巧蒙对了最终答案 | <strong>6%</strong> | 14% |
-| <strong>失败样本归因</strong> | <strong>事实幻觉（Hallucination）</strong> | 凭空捏造不存在的事实或推理前提 | <strong>0%</strong> | <strong>56%</strong> |
+| <strong>失败样本归因</strong> | 事实幻觉（Hallucination） | 凭空捏造不存在的事实或推理前提 | <strong>0%</strong> | <strong>56%</strong> |
 | <strong>失败样本归因</strong> | 推理错误（Reasoning Error） | 推理链出错（包括陷入死循环重复动作无法自拔） | 47% | 16% |
 | <strong>失败样本归因</strong> | 检索结果缺失（Search Error） | 检索返回为空或未包含解题所需信息 | 23% | — |
 | <strong>失败样本归因</strong> | 标签歧义（Label Ambiguity） | 预测实质合理，但未精确匹配标准答案措辞 | 29% | 28% |
@@ -191,9 +191,9 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 
 > <strong>Diyi Yang 教授澄清</strong>：这里的误差分类严格区分了“信息源头造假”与“信息解读失误”。纯 CoT 是单次前向传递（One Prompt, One Pass），没有任何外部锚点，一半以上的失败都在凭空编造事实（56% 幻觉）；而 ReAct 是一个多步交互循环（Loop），每一步都把维基百科的真实检索结果拉回上下文，从而彻底消除了无中生有的事实幻觉（0%）。<strong>但拿到真实网页后，模型仍可能没读懂长上下文、选错了下一步关键词，或者在连续搜不到结果时卡在重复动作里出不来</strong>——这类对已知上下文的消化与决策失误，就被归入“推理错误（47%）”。
 
-#### 强化智能体推理的四条进阶路线
+#### 一些进一步强化推理能力的方案
 
-围绕基础的推理—行动循环，研究者进一步演化出四类代表性的增强机制（第 6 讲与第 8 讲将深入代码细节）：
+围绕基础的推理—行动循环，研究者进一步演化出四类代表性的增强机制（但这些机制大多还是学术界的成果，目前实际应用的话，最后一种 Orchestrator 会多一些，其他一般）：
 
 1. <strong>Self-Consistency</strong><strong>（</strong><strong>Wang et al., 2023）</strong>：针对同一问题用思维链采样多条多样化的推理路径，最后不在单一路径上赌运气，而是对所有路径得出的最终答案做多数投票（Majority Voting），选择一致性最高的结论。
 2. <strong>Reflexion</strong><strong>（</strong><strong>Shinn et al., 2023）</strong>：当智能体在一轮尝试中失败（例如单元测试报错或在房间里找错炉灶），不直接丢弃这段冗长的失败轨迹，而是引入一个评估器（Evaluator）判定成败，再让自我反思模块（Self-Reflection）用自然语言写出一段简短的错误复盘（例如<em>“刚才去 1 号炉灶拿平底锅失败了，因为锅根本不在 1 号炉灶上，下次应优先检查 2 号炉灶”</em>，或<em>“括号匹配代码只检查了左右括号总数相等，漏掉了先后顺序校验”</em>）。这段复盘作为“自我提示（Self-Hints）”存入经验记忆，指导下一轮尝试大幅减少同类错误与幻觉。
@@ -202,13 +202,15 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 
 - <em>课堂勘误点拨</em>：课堂上有两位同学追问 Reflexion 是否涉及微调权重或模型蒸馏。Diyi Yang 教授特别强调了两个极易混淆的术语陷阱：第一，Reflexion 论文标题虽带有“Verbal Reinforcement Learning（语言强化学习）”，但它<strong>完全通过上下文 Prompt 实现，没有任何梯度更新或参数微调</strong>；第二，这里说把长轨迹“提炼（Distill）”为简短经验，指的是<strong>上下文层面的摘要与抽象合成（Abstract / Synthesize）</strong>，与用大模型输出去训练小模型的传统知识蒸馏（Knowledge Distillation）毫无关系。
 
-1. <strong>多智能体辩论（Multi-Agent Debate, Du et al., 2023）</strong>：让多个智能体各自独立求解同一任务，每轮结束后互相阅读对方的推理过程并展开辩论，最终汇聚多元视角得出结论。
+3. <strong>多智能体辩论（Multi-Agent Debate, Du et al., 2023）</strong>：让多个智能体各自独立求解同一任务，每轮结束后互相阅读对方的推理过程并展开辩论，最终汇聚多元视角得出结论。
     - <em>工程实战判断</em>：Diyi Yang 教授指出，多智能体辩论在基座模型能力尚弱的早期是一种有效的提示增强手段；但在单模型推理能力已经极强的今天，<strong>如果你的唯一目标只是刷高单任务准确率，多智能体辩论带来的性能增益其实非常有限</strong>。当代工程系统之所以仍然采用多智能体架构，核心考量已经转向<strong>并行执行效率</strong>与<strong>数据访问权限控制</strong>——例如让医疗专用智能体与财务敏感信息智能体在各自受限的权限域内工作，避免单一智能体接触全量敏感数据。
-2. <strong>中心化编排器（Orchestrator，以微软 Magentic-One 为例）</strong>：面对跨模态、长链条的复杂任务（例如：<em>“从附件截图中提取 Python 代码 → 传入字符串数组运行代码拼出一个网页 URL → 打开该归档网页抓取里面的 C++ 快排源码 → 编译运行并返回第 3 和第 5 个整数之和”</em>），由顶层的 <strong>Orchestrator</strong> 制定动态计划，依次调度专职 sub agent <code>FileSurfer</code>（读图提取代码）、<code>Coder</code>（分析与编写代码）、<code>ComputerTerminal</code>（执行脚本与编译程序）以及 <code>WebSurfer</code>（浏览网页提取源码），分阶段闭环交付最终结果。
+4. <strong>中心化编排器（Orchestrator，以微软 Magentic-One 为例）</strong>：面对跨模态、长链条的复杂任务（例如：<em>“从附件截图中提取 Python 代码 → 传入字符串数组运行代码拼出一个网页 URL → 打开该归档网页抓取里面的 C++ 快排源码 → 编译运行并返回第 3 和第 5 个整数之和”</em>），由顶层的 <strong>Orchestrator</strong> 制定动态计划，依次调度专职 sub agent <code>FileSurfer</code>（读图提取代码）、<code>Coder</code>（分析与编写代码）、<code>ComputerTerminal</code>（执行脚本与编译程序）以及 <code>WebSurfer</code>（浏览网页提取源码），分阶段闭环交付最终结果。
 
 ---
 
 ### 3.2 记忆系统：当上下文窗口装不下真实世界
+
+<em><span style="color:rgb(216,57,49)">这部分单独看概念会有点抽象，暂时不懂也没关系</span></em>
 
 既然今天主流大模型的上下文窗口（Context Window）已经扩展到数十万乃至百万 Token，为什么智能体还需要专门设计记忆架构？课堂上指出了两道绕不开的物理与认知瓶颈：
 
@@ -250,7 +252,7 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 
 ## 4. 三层工程架构、Workflow 与 MCP
 
-当我们把智能体组件真正放进生产级产品时，面对繁杂的模块很容易迷失方向。为此，cs329z 提出了一套贯穿整门课程的 智能体工程<strong>三层模型</strong>：
+当我们把智能体组件真正放进生产级产品时，面对繁杂的模块很容易迷失方向。为此，cs329z 抽象出了一套智能体工程三层模型（这个概念会贯穿整个课程，主要目的是为了便于学生理解）：
 
 - <strong>第一层：系统层（The System）</strong> —— 智能体包含哪些架构组件以及各组件如何连接（如控制流归属、RAG 流水线、工具调用管线、MCP 协议与沙箱）；
 - <strong>第二层：数据层（The Data）</strong> —— 驱动智能体学习或上下文适应的数据燃料，包括后训练轨迹样本（如第 12 讲将精讲的 SWE-smith 合成数据）、专家任务示范与运行时 Context；
@@ -260,7 +262,7 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 
 在系统层，构建者面临的第一个架构分水岭是：整个系统的执行步骤究竟由谁（人还是 Agent 本身）拍板决定？
 
-根据 UC Berkeley BAIR 提出的定义，无论是固定步骤的流水线还是自主探索的智能体，只要由“大语言模型 + 外部检索/工具/校验等协同组件”共同构成，都统称为<strong>复合 AI 系统（Compound AI Systems）</strong>。在复合 AI 系统内部，按控制流归属可清晰划分为两类：
+根据 UC Berkeley BAIR 提出的定义，无论是固定步骤的流水线还是自主探索的智能体，只要由“大语言模型 + 外部检索/工具/校验等协同组件”共同构成，都统称为 复合 AI 系统（Compound AI Systems）。在复合 AI 系统内部，按控制流归属可清晰划分为两类：
 
 | 对比维度 | 工作流（Workflow） | 智能体（Agent） |
 | --- | --- | --- |
@@ -269,11 +271,11 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 | <strong>典型代表系统</strong> | <strong>Agentless</strong>（固定按“定位文件 → 生成补丁 → 运行测试”三阶段修 Issue）、<strong>AlphaCode 2</strong> | SWE-agent、Claude Code、 Codex、OpenHands |
 | <strong>核心优势与代价</strong> | 可预测性强、易于单步调试与成本控制；但面对非预期突发状况缺乏变通能力 | 灵活性极高，能应对高度开放与未知的环境状态；但系统责任全压在模型身上，误差易级联放大 |
 
-初学者常有一个误区，以为“越自主的 Agent 就越高级，Workflow 只是过渡产物”。课堂上专门用 DeepMind 的 AlphaCode 2 打破了这一迷思：AlphaCode 2 是一个彻头彻尾的<strong>固定工作流系统</strong>——它用微调大模型针对一道竞赛编程题采样生成多达 100 万个候选程序，随后严格按既定代码流水线执行过滤、聚类与打分排序，最终在编程竞赛平台上击败了约 <strong>87% 的人类参赛选手</strong>，相比初代实现了巨大跨越。工程选型的黄金法则是：凡是流程边界清晰、可以用固定工序拆解的问题，优先用简单可控的 Workflow；只有当任务路径无法预先穷举、必须依赖环境反馈动态探索时，才把控制权交给 Agent, <mark style="background-color:rgba(255,246,122,0.8);color:#222">但是今天我们日常使用的大都都是后者</mark>。
+初学者常有一个误区，以为“越自主的 Agent 就越高级，Workflow 只是过渡产物”。课堂上专门用 DeepMind 的 AlphaCode 2 打破了这一迷思：AlphaCode 2 是一个彻头彻尾的<strong>固定工作流系统</strong>——它用微调大模型针对一道竞赛编程题采样生成多达 100 万个候选程序，随后严格按既定代码流水线执行过滤、聚类与打分排序，最终在编程竞赛平台上击败了约 <strong>87% 的人类参赛选手</strong>，相比初代实现了巨大跨越。工程选型的黄金法则是：凡是流程边界清晰、可以用固定工序拆解的问题，优先用简单可控的 Workflow；只有当任务路径无法预先穷举、必须依赖环境反馈动态探索时，才把控制权交给 Agent, <mark style="background-color:rgb(251,191,188);color:#222">但是今天我们日常使用的大都都是后者</mark>。
 
 > 延伸阅读：关于为何现代 AI 系统的竞争力越来越取决于多组件协同设计而非单一模型参数规模，可参阅本讲推荐阅读 Zaharia 等人撰写的 BAIR 博客 [<em>The Shift from Models to Compound AI Systems</em>](https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/)。
 
-### 4.2 三大关键系统原语：RAG、工具调用管线与 MCP
+### 4.2 三大关键系统概念：RAG、工具调用管线与 MCP
 
 在复合 AI 系统的系统层中，有三个高频出现的概念（后续第 3、4 讲将分别展开端到端实现）：
 
@@ -299,7 +301,7 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 
 <strong>MCP</strong><strong> </strong> 正是架在两侧之间的标准化双向通信协议：工具开发者只需遵循协议构建一次 <strong>MCP Server</strong>，任何实现了 <strong>MCP Client</strong> 的智能体应用都可以直接连接并双向交换上下文与调用请求，从而让工具生态真正具备了可规模化复用的基础。
 
-这里有点抽象，简单展开一下：server 就是一个独立的进程（工具实际就是由 server 调用的），他的输入是 client 发来的请求（如果是远程的 server 就是 http，本地的 server 的话通过 stdio 与 client 通信），server 相对于 agent 是独立的。client 则负责与 server 交互，会写在 agnet loop 中。
+这里有点抽象，简单展开一下：server 就是一个独立的进程（工具实际就是由 server 调用的），他的输入是 client 发来的请求（如果是远程的 server 就是 http，本地的 server 的话通过 stdio 与 client 通信），server 相对于 agent 是独立的。client 则会写在 agent loop 中，负责与 server 的交互。
 
 ---
 
@@ -323,7 +325,7 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 2. 抗扰动鲁棒性（Robustness to perturbations）：当提示词措辞、工具返回格式或环境里出现轻微且贴近真实的扰动乃至无关噪声时，智能体会不会瞬间崩溃？
 3. 可预测的失效模式（Predictable failure modes）：当智能体做不到某件事时，它是以清晰可读、人类易于接管恢复（Legible &amp; Recoverable）的方式体面报错，还是以千奇百怪的方式失控？
 
-HAL 可靠性看板的实测数据给出了一个结论：当我们把 Claude、Gemini、GPT 与 o1 等十几款主流模型按任务准确率从高到低排列时，它们的<mark style="background-color:rgba(255,246,122,0.8);color:#222">一致性、可预测性与安全性得分并不随准确率单调递增</mark>（例如准确率高达 72.3% 的推理模型，其可预测性指标反而可能低于准确率 67.7% 的模型）。换言之，能力与可靠性之间横亘着一道明显的鸿沟——跑分最强的智能体，未必是最可靠的智能体。
+HAL 可靠性看板的实测数据给出了一个结论：当我们把 Claude、Gemini、GPT 与 o1 等十几款主流模型按任务准确率从高到低排列时，它们的<mark style="background-color:rgb(251,191,188);color:#222">一致性、可预测性与安全性得分并不随准确率单调递增</mark>（例如准确率高达 72.3% 的推理模型，其可预测性指标反而可能低于准确率 67.7% 的模型）。换言之，能力与可靠性之间横亘着一道明显的鸿沟——跑分最强的智能体，未必是最可靠的智能体。
 
 > 延伸阅读：关于智能体评测中为何必须同时考量成本控制、跨运行稳定性与可复现规范，可进一步查看本讲推荐阅读 Kapoor 等人的论文 [<em>AI Agents That Matter</em>](https://arxiv.org/abs/2407.01502)。
 

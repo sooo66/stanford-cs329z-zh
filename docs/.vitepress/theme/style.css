@@ -1,7 +1,7 @@
 :root{--vp-c-brand-1:#a12438;--vp-c-brand-2:#ad3545;--vp-c-brand-3:#941e31;--vp-font-family-base:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
 .dark{--vp-c-brand-1:#ff99a6;--vp-c-brand-2:#bf4158}
 .VPHero{background:linear-gradient(110deg,var(--vp-c-bg) 30%,transparent),repeating-radial-gradient(ellipse at 95% 120%,transparent 0 25px,#b6465826 26px 27px),var(--vp-c-bg-soft);padding-bottom:76px!important}
-.VPHero .main:before{content:"STANFORD   /   CS329Z     ·     非官方中文教程";font:600 13px monospace;letter-spacing:2px;display:block;margin-bottom:24px;color:var(--vp-c-brand-1)}
+.VPHero .main:before{content:"Engineering AI Agents     ·     非官方中文教程";font:600 13px monospace;letter-spacing:2px;display:block;margin-bottom:24px;color:var(--vp-c-brand-1)}
 .catalog{max-width:980px;margin:48px auto;padding:0 24px}
 .catalog p>a,.catalog>div{display:flex;align-items:center;gap:4%;padding:24px 0;border-top:1px solid var(--vp-c-divider)}
 .catalog p:first-child{margin-bottom:16px}.catalog b{font:24px monospace;color:var(--vp-c-brand-1)}.catalog span{margin-left:auto;white-space:nowrap;font-size:14px}.catalog>div{color:var(--vp-c-text-2)}.catalog p>a{text-decoration:none;color:var(--vp-c-text-1)}.catalog a:hover{color:var(--vp-c-brand-1)}

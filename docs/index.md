@@ -1,8 +1,7 @@
 ---
 layout: home
 hero:
-  name: AI Agent
-  text: 工程实践指南
+  name: Stanford-cs329z-zh
   tagline: 从一次工具调用到可靠的智能体系统
   actions:
     - theme: brand

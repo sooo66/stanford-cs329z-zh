@@ -1,7 +1,7 @@
 {
   "name": "stanford-cs329z-zh",
   "version": "1.0.0",
-  "description": "Stanford CS329Z Engineering AI Agents 非官方中文教程｜AI Agent 工程实践指南",
+  "description": "Stanford-cs329z-zh · Stanford CS329Z Engineering AI Agents 非官方中文教程｜Stanford-cs329z-zh",
   "scripts": {
     "build": "vitepress build docs",
     "dev": "vitepress dev docs",
