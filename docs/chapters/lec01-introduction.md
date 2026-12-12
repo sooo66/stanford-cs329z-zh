@@ -70,7 +70,7 @@
 2022 年 10 月，Yao 等人提出 <strong>ReAct（Reason + Act）</strong>，<mark style="background-color:rgba(255,246,122,0.8);color:#222">将传统的“思考一次直接作答”改写为“思考下一步 → 执行动作 → 观察环境反馈 → 基于反馈继续思考”的闭环循环。</mark>2023 年 3 月中旬 GPT-4 发布后，基座模型在长指令遵循与多步规划上的质变点燃了开源社区的想象力：短短两周内，BabyAGI（给模型设定目标后自己编写、执行并动态追加任务清单）与 AutoGPT（将 GPT-4 接入网页搜索与本地文件系统，无需人工逐轮输入提示词即可连续自主运行）相继引爆关注。
 
 > ReAct 可以说是当今 LLM-Based Agent 最重要的范式，它的核心点就是：“语言是可以推理的”，如果想深入了解推荐参考论文作者姚顺雨的博客和访谈<https://ysymyth.github.io/The-Second-Half/>
-[姚顺雨-张小珺播客](https://podcasts.apple.com/us/podcast/115-%E5%AF%B9openai%E5%A7%9A%E9%A1%BA%E9%9B%A83%E5%B0%8F%E6%97%B6%E8%AE%BF%E8%B0%88-6%E5%B9%B4agent%E7%A0%94%E7%A9%B6-%E4%BA%BA%E4%B8%8E%E7%B3%BB%E7%BB%9F-%E5%90%9E%E5%99%AC%E7%9A%84%E8%BE%B9%E7%95%8C-%E6%97%A2%E5%8D%95%E6%9E%81%E5%8F%88%E5%A4%9A%E5%85%83%E7%9A%84%E4%B8%96%E7%95%8C/id1634356920?i=1000726193755)
+> [姚顺雨-张小珺播客](https://podcasts.apple.com/us/podcast/115-%E5%AF%B9openai%E5%A7%9A%E9%A1%BA%E9%9B%A83%E5%B0%8F%E6%97%B6%E8%AE%BF%E8%B0%88-6%E5%B9%B4agent%E7%A0%94%E7%A9%B6-%E4%BA%BA%E4%B8%8E%E7%B3%BB%E7%BB%9F-%E5%90%9E%E5%99%AC%E7%9A%84%E8%BE%B9%E7%95%8C-%E6%97%A2%E5%8D%95%E6%9E%81%E5%8F%88%E5%A4%9A%E5%85%83%E7%9A%84%E4%B8%96%E7%95%8C/id1634356920?i=1000726193755)
 
 站在今天回看，受限于底座基座模型的能力，早期的 BabyAGI 和 AutoGPT 在实际工程中其实很难稳定跑通复杂任务，极易陷入死循环或偏离目标；但它们完成了概念启蒙，让“Agent”真正成为软件工程的核心命题。
 
