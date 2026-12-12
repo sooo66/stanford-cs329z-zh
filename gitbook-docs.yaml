@@ -1,0 +1,12 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: AI Agent 工程实践指南
+  structure:
+    - type: space
+      key: cs329z-zh
+      title: AI Agent 工程实践指南
+      path: zh
+      default: true
+      content:
+        directory: ./docs
+        language: zh
