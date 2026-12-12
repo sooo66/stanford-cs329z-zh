@@ -1,0 +1,28 @@
+{
+  "name": "stanford-cs329z-zh",
+  "version": "1.0.0",
+  "description": "Stanford CS329Z Engineering AI Agents 非官方中文教程｜AI Agent 工程实践指南",
+  "scripts": {
+    "build": "vitepress build docs",
+    "dev": "vitepress dev docs",
+    "preview": "vitepress preview docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sooo66/stanford-cs329z-zh.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/sooo66/stanford-cs329z-zh/issues"
+  },
+  "homepage": "https://sooo66.github.io/stanford-cs329z-zh/",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "markdown-it-mathjax3": "^4.3.2",
+    "medium-zoom": "^1.1.2",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.47"
+  }
+}
