@@ -28,27 +28,23 @@
 .book {width:min(1080px,88%);margin:auto}
 .front {display:grid;grid-template-columns:53% 47%;align-items:center;padding:clamp(60px,7vw,105px) 0}
 .front svg {width:100%}
-.edition {font-size:14px;letter-spacing:.12em;color:var(--vp-c-brand-1);font-weight:600}
-.edition:before {content:"";display:inline-block;width:35px;border-top:2px solid;vertical-align:middle;margin-right:14px}
-.front h1 {font:bold min(5.7vw,74px)/1.25 var(--book);margin:25px 0 6px}
-.subtitle {font:italic min(3vw,38px)/1.35 var(--book);color:var(--vp-c-text-2)}
-.book .start {display:inline-flex;align-items:center;gap:28px;margin-top:42px;padding:10px 0;border-bottom:2px solid;font-size:18px;font-weight:600;color:var(--vp-c-brand-1)}
-.start span {font:25px serif}
+.front h1 {font:bold min(6.4vw,80px)/1.08 var(--book);letter-spacing:-.025em}
+.front h1 span {display:block}
+.subtitle {margin-top:24px;font:min(2vw,23px)/1.5 var(--book);color:var(--vp-c-text-2)}
 .book a:hover {color:var(--vp-c-brand-2);background:var(--vp-c-bg-soft)}
-.catalog {border-top:2px solid;margin-bottom:70px}
+.catalog {margin-bottom:70px}
 .catalog h2 {font:bold 24px var(--book);margin:24px 0}
-.catalog :is(a,div) {display:flex;align-items:center;gap:4%;padding:20px 0;border-block-start:1px solid var(--vp-c-divider)}
-.catalog div {color:var(--vp-c-text-2);border-bottom:1px solid var(--vp-c-divider)}
+.catalog :is(a,div) {display:flex;align-items:center;gap:4%;padding:14px 0}
+.catalog div {color:var(--vp-c-text-2)}
 .catalog b {font:26px var(--book)}
 .catalog strong {font:500 19px/1.6 var(--vp-font-family-base)}
 .catalog span {margin-left:auto;white-space:nowrap;font-size:14px}
 .catalog a :is(b,span) {color:var(--vp-c-brand-1);font-size:26px}
 @media(max-width:760px) {
-  .front {display:block;padding:42px 0 20px}
-  .front h1 {font-size:11vw;margin-top:16px}
-  .subtitle {font-size:6vw}
+  .front {text-align:center;display:block;padding:42px 0 20px}
+  .front h1 {font-size:min(14vw,70px)}
+  .subtitle {font-size:min(5vw,22px);margin-top:16px}
   .front svg {max-width:400px;margin:24px auto 0}
-  .book .start {margin-top:16px;font-size:16px}
   .catalog strong {font-size:16px}
   .catalog h2 {margin:16px 0;font-size:21px}
   .catalog {margin-bottom:40px}

@@ -1,7 +1,8 @@
 ---
 layout: home
 markdownStyles: false
-title: AI 智能体工程
+title: Engineering AI Agents
+footer: false
 ---
 
 <script setup>
@@ -11,10 +12,8 @@ import Loop from './.vitepress/theme/Loop.vue'
 <div class="book">
   <div class="front">
     <div>
-      <div class="edition">CS329Z　 /　 非官方中文教程</div>
-      <h1>AI 智能体工程</h1>
-      <div class="subtitle" lang="en">Engineering AI Agents</div>
-      <a class="start" href="./chapters/lec01-introduction.html">阅读第一讲 <span aria-hidden="true">→</span></a>
+      <h1 lang="en">Engineering <span>AI Agents</span></h1>
+      <div class="subtitle">Stanford CS329Z 非官方中文教程</div>
     </div>
     <Loop />
   </div>
