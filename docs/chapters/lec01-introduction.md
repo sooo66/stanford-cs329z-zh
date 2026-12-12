@@ -163,8 +163,8 @@ Obs 11: 你把胡椒瓶 1 放进了 1 号抽屉。 ✓
 
 - <strong>标准直接问答（Standard）</strong>：直接猜 <code>iPod</code>（错误）。
 - <strong>纯思维链推理（Reason Only / CoT）</strong>：
-- <em>Thought</em>：让我们一步步思考。Apple Remote 最初是设计用来与 <strong>Apple TV</strong> 交互的。Apple TV 可以由 iPhone、iPad 和 iPod Touch 控制。因此答案是 iPhone、iPad 和 iPod Touch。（<strong>错误！</strong>）
-- 注意这段输出有多危险：它的每一步推演读起来都通顺严密，但第一句前提就是事实幻觉——2005 年初代 Apple Remote 发布时，它控制的对象根本不是 Apple TV！
+        - <em>Thought</em>：让我们一步步思考。Apple Remote 最初是设计用来与 <strong>Apple TV</strong> 交互的。Apple TV 可以由 iPhone、iPad 和 iPod Touch 控制。因此答案是 iPhone、iPad 和 iPod Touch。（<strong>错误！</strong>）
+        - 注意这段输出有多危险：它的每一步推演读起来都通顺严密，但第一句前提就是事实幻觉——2005 年初代 Apple Remote 发布时，它控制的对象根本不是 Apple TV！
 - <strong>ReAct（Reason + Act 闭环）</strong>：
     1. <code>Thought 1</code>：我需要先搜索 Apple Remote，查明它最初是为控制哪个程序设计的。 → <code>Act 1: Search[Apple Remote]</code>
     2. <code>Obs 1</code>：维基百科返回词条：<em>Apple Remote 于 2005 年 10 月发布……最初设计用于控制 Front Row 媒体中心程序……</em>
