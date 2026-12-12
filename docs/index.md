@@ -1,22 +1,26 @@
 ---
 layout: home
-hero:
-  name: Stanford-cs329z-zh
-  tagline: 从一次工具调用到可靠的智能体系统
-  actions:
-    - theme: brand
-      text: 阅读第 1 讲 →
-      link: /chapters/lec01-introduction
-    - theme: alt
-      text: 查看章节源码
-      link: https://github.com/sooo66/stanford-cs329z-zh/blob/main/docs/chapters/lec01-introduction.md
+markdownStyles: false
+title: AI 智能体工程
 ---
 
-<div class="catalog">
+<script setup>
+import Loop from './.vitepress/theme/Loop.vue'
+</script>
 
-**课程目录**　 ·　已收录 1 讲
-
-<a href="./chapters/lec01-introduction.html"><b>01</b><strong>什么是智能体系统？</strong><span>开始阅读 ↗</span></a>
-<div><b>02</b><strong>面向构建者的大语言模型内部机制</strong><span>待整理</span></div>
-
+<div class="book">
+  <div class="front">
+    <div>
+      <div class="edition">CS329Z　 /　 非官方中文教程</div>
+      <h1>AI 智能体工程</h1>
+      <div class="subtitle" lang="en">Engineering AI Agents</div>
+      <a class="start" href="./chapters/lec01-introduction.html">阅读第一讲 <span aria-hidden="true">→</span></a>
+    </div>
+    <Loop />
+  </div>
+  <section class="catalog">
+    <h2>课程目录</h2>
+    <a href="./chapters/lec01-introduction.html"><b>01</b><strong>什么是智能体系统？</strong><span aria-hidden="true">→</span></a>
+    <div><b>02</b><strong>面向构建者的大语言模型内部机制</strong><span>待整理</span></div>
+  </section>
 </div>
